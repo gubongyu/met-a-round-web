@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  /* 랜딩과 통일한 삼성 테크-모던 라이트 팔레트 */
+  --color-bg: #f3f6fc; /* 랜딩 배경과 동일 */
+  --color-surface: #ffffff;
+  --color-strong: #0b1220; /* 랜딩 잉크 */
+  --color-body: #4a5568;
+  --color-weak: #8a94a6; /* 랜딩 muted */
+  --color-line: #e2e7f1; /* 푸른 기가 도는 구분선 */
+  --color-tint: #eef2fb; /* 옅은 블루 틴트 */
+  --color-tint-strong: #dfe6f4;
+  --color-accent: #1428a0; /* Samsung Blue */
+  --color-accent-hover: #0f1e7a;
+  --color-cyan: #00c6ff; /* Cyber Cyan */
+  --color-danger: #ff4949;
+
+  --font-sans: "Pretendard", ui-sans-serif, system-ui, sans-serif;
+  /* 모노 스택 뒤에 Pretendard 를 두어 .tech-tag·mono-label 안 한글이 □ 로 깨지지 않게 한다 */
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Pretendard", monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    color: var(--color-strong);
+    font-family: var(--font-sans);
+    background-color: var(--color-bg);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  .toss-card {
+    @apply rounded-3xl p-6;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(20, 40, 160, 0.12);
+    box-shadow:
+      0 1px 3px rgba(20, 40, 160, 0.05),
+      0 20px 44px -26px rgba(20, 40, 160, 0.22);
+  }
+  .toss-btn-primary {
+    @apply relative rounded-2xl bg-accent px-5 py-3 text-sm font-bold text-white transition-all duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40;
+    box-shadow: 0 8px 20px -10px rgba(20, 40, 160, 0.55);
+  }
+  .toss-btn-primary:hover {
+    background-color: var(--color-accent-hover);
+  }
+  .toss-btn-ghost {
+    @apply rounded-2xl bg-tint px-5 py-3 text-sm font-bold text-body transition-all duration-200 hover:bg-tint-strong active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40;
+  }
+  .toss-input {
+    @apply rounded-2xl border border-tint-strong bg-white px-4 py-3 text-sm text-strong outline-none transition-colors placeholder:text-weak focus:border-accent;
+  }
+  .toss-segment {
+    @apply rounded-xl px-4 py-2 text-sm font-semibold transition-all;
+  }
+  .mono-label {
+    @apply font-mono text-[11px] uppercase tracking-[0.12em] text-weak;
+  }
+}
+
+@layer base {
+  input[type="color"] {
+    @apply h-8 w-12 cursor-pointer rounded-lg border border-tint-strong bg-white p-0.5;
+  }
+  input[type="range"] {
+    accent-color: var(--color-accent);
+  }
+  ::selection {
+    background: rgba(20, 40, 160, 0.18);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 코너·엣지 추정 오버레이 — 벽선이 그려지고 코너가 찍히는 연출 */
+@keyframes scan-draw {
+  from {
+    stroke-dashoffset: 1400;
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+.scan-line {
+  stroke-dasharray: 1400;
+  animation: scan-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes scan-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.scan-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: scan-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@layer components {
+  /* 라이트 글래스 카드(랜딩 스텝) */
+  .glass-lite {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(20, 40, 160, 0.12);
+    border-radius: 24px;
+    transition:
+      border-color 0.4s ease,
+      box-shadow 0.4s ease,
+      background 0.4s ease;
+  }
+  .glass-lite.active {
+    border-color: rgba(0, 198, 255, 0.5);
+    box-shadow: 0 0 30px rgba(0, 198, 255, 0.15);
+    background: rgba(255, 255, 255, 0.9);
+  }
+  /* 강화 글래스모피즘(반투명·서리·광택) — 파이프라인 우측 카드 */
+  .glass-morph {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.28));
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 24px;
+    box-shadow:
+      0 8px 32px rgba(20, 40, 160, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    transition:
+      border-color 0.4s ease,
+      box-shadow 0.4s ease;
+  }
+  .glass-morph.active {
+    border-color: rgba(0, 198, 255, 0.55);
+    box-shadow:
+      0 10px 44px rgba(0, 198, 255, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+  .tech-tag {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #ffffff;
+    background: #1428a0;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+}

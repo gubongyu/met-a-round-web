@@ -1,0 +1,9 @@
+{
+  "name": "real_room4",
+  "views": [
+    { "yawDeg": 0, "image": "/real_rooms/room4/20260611_132219.jpg" },
+    { "yawDeg": 1, "image": "/real_rooms/room4/20260611_132229.jpg" },
+    { "yawDeg": 2, "image": "/real_rooms/room4/20260611_132238.jpg" },
+    { "yawDeg": 3, "image": "/real_rooms/room4/20260611_132245.jpg" }
+  ]
+}

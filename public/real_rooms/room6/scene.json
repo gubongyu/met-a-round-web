@@ -1,0 +1,21 @@
+{
+  "name": "real_room6",
+  "views": [
+    {
+      "yawDeg": 0,
+      "image": "/real_rooms/room6/20260811_202548.jpg"
+    },
+    {
+      "yawDeg": 1,
+      "image": "/real_rooms/room6/20260811_202554.jpg"
+    },
+    {
+      "yawDeg": 2,
+      "image": "/real_rooms/room6/20260811_202559.jpg"
+    },
+    {
+      "yawDeg": 3,
+      "image": "/real_rooms/room6/20260811_202605.jpg"
+    }
+  ]
+}
